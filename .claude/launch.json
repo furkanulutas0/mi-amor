@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "mi-amor", "runtimeExecutable": "node", "runtimeArgs": ["sunucu.js"], "port": 4321 }
+  ]
+}

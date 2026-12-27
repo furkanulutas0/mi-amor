@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Mi Amor, anı defterimiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800;900&family=Playpen+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body data-tema="kapak">
+<div class="masa" aria-hidden="true"></div>
+
+<nav class="tunel" aria-label="Anı tüneli">
+  <svg class="yol" aria-hidden="true"><path class="yol-iz"/><path class="yol-dolu"/></svg>
+  <div class="duraklar"></div>
+  <svg class="yolcu" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 27C6 19 2 14 3 9c1-6 9-7 13-1 4-6 12-5 13 1 1 5-3 10-13 18Z"/></svg>
+  <button class="ekle-dugme" type="button" hidden>Anı ekle</button>
+</nav>
+
+<main class="sahne"><div class="defter"><div class="yapraklar"></div><div class="tel" aria-hidden="true"></div></div></main>
+<div class="kaydirma" aria-hidden="true"></div>
+<p class="sr" role="status" aria-live="polite"></p>
+
+<dialog class="form-kutu" aria-labelledby="form-baslik">
+  <form novalidate>
+    <h2 id="form-baslik">Yeni anı</h2>
+    <div class="form-ic">
+      <div class="foto-kol">
+        <label class="foto-sec">
+          <input type="file" name="foto" accept="image/*" aria-label="Fotoğraf seç">
+          <img class="on-asil" alt="" hidden><img class="on-cizim" alt="" hidden>
+          <span class="foto-yazi">Fotoğraf seç<small>ya da buraya sürükle</small></span>
+          <span class="isleniyor" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="m4 56 6-18L42 6l12 12-32 32Z" fill="#f2ae49" stroke="#140e0d" stroke-width="4" stroke-linejoin="round"/><path d="m4 56 3-9 6 6Z" fill="#140e0d"/></svg><b>İşleniyor<i>.</i><i>.</i><i>.</i></b></span>
+        </label>
+        <p class="ciz-durum" role="status"></p>
+        <div class="ciz-alt" hidden>
+          <div><button type="button" class="d-ciz">Çizdir</button><button type="button" class="d-degis" hidden>Orijinali kullan</button></div>
+          <details class="gemini" hidden><summary>Gemini ile çizdir</summary>
+            <label>Fotoğrafta kim, nerede? <small>(istersen)</small><input name="sahne" maxlength="300" autocomplete="off" placeholder="Kafede selfie çeken bir çift"></label>
+            <p>Fotoğraf Google'a gönderilir, ücretli olabilir.</p>
+            <button type="button" class="d-gemini">Gemini'ye gönder</button>
+          </details>
+        </div>
+      </div>
+      <div class="alanlar">
+        <label>Tarih<input type="date" name="tarih" required></label>
+        <label>Başlık<input name="baslik" maxlength="60" required autocomplete="off" placeholder="O günün adı"></label>
+        <label>Anı kartı<textarea name="metin" rows="5" maxlength="1200" placeholder="O gün ne oldu?"></textarea></label>
+        <label>Konuşma balonu <small>(istersen)</small><input name="balon" maxlength="60" autocomplete="off"></label>
+        <fieldset><legend>Sayfanın rengi</legend>
+          <label class="renk r-gece"><input type="radio" name="tema" value="gece"><span>Gece</span></label>
+          <label class="renk r-gunduz"><input type="radio" name="tema" value="gunduz" checked><span>Gündüz</span></label>
+          <label class="renk r-gunbatimi"><input type="radio" name="tema" value="gunbatimi"><span>Gün batımı</span></label>
+        </fieldset>
+      </div>
+    </div>
+    <p class="hata" role="alert"></p>
+    <div class="form-alt">
+      <button type="button" class="d-sil" hidden>Anıyı sil</button>
+      <button type="button" class="d-vazgec">Vazgeç</button>
+      <button type="submit" class="d-kaydet">Deftere ekle</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="form-kutu web-kutu" aria-labelledby="web-baslik">
+  <form novalidate autocomplete="off">
+    <h2 id="web-baslik">Web için kilitle</h2>
+    <p>Bütün fotoğraflar ve yazılar burada, senin Mac'inde şifrelenir. Web'e yalnızca kilitli hâlleri gider.</p>
+    <div class="alanlar">
+      <label>6 haneli PIN<input type="password" name="pin" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+      <label>PIN, bir daha<input type="password" name="tekrar" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+      <label>Sitenin adresi <small>(yayınladıktan sonra da yazabilirsin)</small><input type="url" name="adres" autocomplete="off" placeholder="https://"></label>
+      <label class="w-sifirla"><input type="checkbox" name="yenile">Eski davet bağlantısını geçersiz kıl</label>
+    </div>
+    <div class="w-davet" hidden>
+      <label>Davet bağlantısı<input name="davet" readonly></label>
+      <button type="button" class="w-kopyala">Bağlantıyı kopyala</button>
+      <p>Her telefonda ve bilgisayarda <b>bir kez</b> bu bağlantıyı aç, sonra yalnızca PIN sorulur. Bağlantıyı parola yöneticinde sakla, PIN'le aynı mesajda gönderme.</p>
+    </div>
+    <p class="hata" role="alert"></p><p class="w-durum" role="status"></p>
+    <div class="form-alt"><button type="button" class="w-vazgec">Kapat</button><button type="submit" class="w-kilitle">Kilitle ve hazırla</button></div>
+  </form>
+</dialog>
+<script src="kilit.js"></script>
+<script src="defter.js"></script>
+</body>
+</html>
